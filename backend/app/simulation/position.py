@@ -40,10 +40,10 @@ def get_train_segment(
     if not stops:
         return None
 
-    first_departure = time_to_seconds(stops[0]["departure"])
+    first_arrival = time_to_seconds(stops[0]["arrival"])
     last_arrival = time_to_seconds(stops[-1]["arrival"])
 
-    if now < first_departure or now > last_arrival:
+    if now < first_arrival or now > last_arrival:
         return None
 
     for index in range(len(stops) - 1):

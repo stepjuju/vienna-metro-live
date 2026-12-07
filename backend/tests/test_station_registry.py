@@ -71,5 +71,63 @@ class StationRegistryTests(unittest.TestCase):
         self.assertEqual(result["stop_id"], "stop-1")
 
 
+    def test_moving_train_receives_station_ids(self):
+        """Both platforms must resolve to canonical station IDs."""
+
+        class FakeRegistry:
+            def resolve(self, stop_id: str) -> str:
+                return {
+                    "platform-a": "vie-karlsplatz",
+                    "platform-b": "vie-stephansplatz",
+                }[stop_id]
+
+        train = {
+            "trip_id": "test-trip",
+            "status": "moving",
+            "from": "Karlsplatz",
+            "to": "Stephansplatz",
+            "from_stop_id": "platform-a",
+            "to_stop_id": "platform-b",
+            "progress": 0.5,
+        }
+
+        result = enrich_train(train, FakeRegistry())
+
+        self.assertEqual(
+            result["from_station_id"], "vie-karlsplatz"
+        )
+        self.assertEqual(
+            result["to_station_id"], "vie-stephansplatz"
+        )
+        self.assertEqual(result["progress"], 0.5)
+
+        # Original GTFS information must remain available.
+        self.assertEqual(result["from_stop_id"], "platform-a")
+        self.assertEqual(result["to_stop_id"], "platform-b")
+
+
+    def test_enrichment_does_not_modify_original_train(self):
+        """The enrichment function must not mutate its input."""
+
+        class FakeRegistry:
+            def resolve(self, stop_id: str) -> str:
+                return "vie-oberlaa"
+
+        train = {
+            "status": "stopped",
+            "station": "Oberlaa",
+            "stop_id": "platform-a",
+        }
+
+        original = train.copy()
+
+        result = enrich_train(train, FakeRegistry())
+
+        self.assertEqual(train, original)
+        self.assertIsNot(result, train)
+        self.assertEqual(result["station_id"], "vie-oberlaa")
+        self.assertNotIn("station_id", train)
+
+
 if __name__ == "__main__":
     unittest.main()

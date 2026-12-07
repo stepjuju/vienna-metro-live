@@ -3,12 +3,12 @@ import csv
 import os
 import sqlite3
 import tempfile
+from contextlib import closing
 from io import TextIOWrapper
 from pathlib import Path
 from zipfile import ZipFile
 
 from app.gtfs.loader import GTFS_PATH
-from contextlib import closing
 
 DB_PATH = GTFS_PATH.parent / "metro.db"
 METRO_LINES = {"U1", "U2", "U3", "U4", "U6"}
