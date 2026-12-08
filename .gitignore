@@ -4,21 +4,26 @@ __pycache__/
 .pytest_cache/
 .venv/
 *.egg-info/
+
 # Node
 node_modules/
 dist/
+
 # Editors & secrets
 .vscode/
 .idea/
 .env
 .env.*
 !.env.example
+
 # GTFS downloads / processed data
-!data/.gitkeep
+/data/*
+!/data/.gitkeep
+
+# Temporary database quarantine
+/data-quarantine/
+
 .DS_Store
-data/*.zip
-data/*.db
-data/*.db-*
 .coverage
 .coverage.*
 htmlcov/
