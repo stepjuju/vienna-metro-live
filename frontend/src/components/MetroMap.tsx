@@ -167,7 +167,9 @@ export function MetroMap({ trains }: Props) {
   const [errors, setErrors] =
     useState<string[]>([])
 
-  useLayoutEffect(() => {
+  
+useLayoutEffect(() => {
+  const frameId = requestAnimationFrame(() => {
     const next: GeometryMap = {}
     const problems: string[] = []
 
@@ -199,7 +201,10 @@ export function MetroMap({ trains }: Props) {
 
     setGeometry(next)
     setErrors(problems)
-  }, [])
+  })
+
+  return () => cancelAnimationFrame(frameId)
+}, [])
 
   // Detect API station IDs missing from the line's schematic.
   // Never attempt to recover them by matching station names.
