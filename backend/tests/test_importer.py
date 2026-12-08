@@ -1,4 +1,4 @@
-"""Tests for the GTFS ZIP -> SQLite import pipeline."""
+"""Tests for the GTFS ZIP -> SQLite import pipeline"""
 
 import sqlite3
 from contextlib import closing

@@ -8,9 +8,8 @@ from io import TextIOWrapper
 from pathlib import Path
 from zipfile import ZipFile
 
-from app.gtfs.loader import GTFS_PATH
+from app.core.config import DB_PATH, GTFS_PATH
 
-DB_PATH = GTFS_PATH.parent / "metro.db"
 METRO_LINES = {"U1", "U2", "U3", "U4", "U6"}
 BATCH_SIZE = 5000
 

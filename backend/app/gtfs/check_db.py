@@ -1,8 +1,7 @@
-
 import sqlite3
 from contextlib import closing
 
-from app.gtfs.importer import DB_PATH
+from app.core.config import DB_PATH
 
 with closing(sqlite3.connect(DB_PATH)) as connection:
     tables = [

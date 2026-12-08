@@ -11,6 +11,7 @@ from fastapi import FastAPI, HTTPException, Query
 
 from app.core.config import DB_PATH
 from app.gtfs.schedule import get_trains_at_time
+from app.gtfs.status import router as timetable_status_router
 from app.stations.enrich import enrich_train
 from app.stations.registry import (
     StationMappingError,
@@ -29,6 +30,7 @@ app = FastAPI(
     description="Schedule-based Vienna U-Bahn visualization",
     version="0.1.0",
 )
+app.include_router(timetable_status_router)
 
 
 @lru_cache(maxsize=1)

@@ -22,3 +22,8 @@ data/*.db-*
 .coverage
 .coverage.*
 htmlcov/
+
+# GTFS runtime state
+data/*.gtfs-state.json
+data/*.gtfs-update.lock
+data/.gtfs-*
